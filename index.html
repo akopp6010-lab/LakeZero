@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071311">
+<title>LAKE ZERO — Осушение начинается</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Russo+One&display=swap');
+:root{--lime:#d8ff58;--ink:#071311;--muted:#a9b8b0;--line:rgba(255,255,255,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#f4f7f3;font-family:Manrope,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 15%,rgba(107,160,130,.18),transparent 40%),linear-gradient(180deg,#0b1d19,#071311 65%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.logo{font:24px 'Russo One',sans-serif;letter-spacing:.04em}.logo span{color:var(--lime)}.navtag{color:var(--muted)}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:70px 0 90px;position:relative}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{font:clamp(54px,8vw,104px)/.92 'Russo One',Impact,sans-serif;margin:22px 0 24px;letter-spacing:-.04em}
+h1 em{font-style:normal;color:var(--lime);display:block}
+.lead{max-width:520px;color:#c0cbc4;font-size:17px;line-height:1.75}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin:27px 0 32px}.badge{border:1px solid var(--line);padding:9px 12px;border-radius:3px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#d4ded7}
+.cta{display:inline-flex;align-items:center;gap:16px;background:var(--lime);color:#111b10;padding:17px 22px;font-size:12px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;box-shadow:5px 5px 0 #829c32;transition:.2s}
+.cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #829c32}
+.hero-art{position:relative}.hero-art img{width:100%;display:block;border:1px solid rgba(216,255,88,.35);box-shadow:22px 22px 0 rgba(216,255,88,.08);filter:saturate(.88)}
+.frame-label{position:absolute;bottom:-17px;left:-18px;background:var(--lime);color:#111b10;padding:12px 15px;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.stamp{position:absolute;right:-16px;top:-20px;width:104px;height:104px;border:1px solid var(--lime);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--lime);font-size:10px;line-height:1.4;letter-spacing:.12em;transform:rotate(12deg);background:#0b1d19}
+section{padding:88px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
+h2{font:clamp(32px,5vw,55px)/1 'Russo One',sans-serif;margin:12px 0 0}.section-note{color:var(--muted);max-width:360px;line-height:1.6;font-size:13px}
+.gallery{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.shot{position:relative;overflow:hidden;background:#14241e;border:1px solid var(--line)}.shot img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block;transition:transform .5s}.shot:hover img{transform:scale(1.025)}.shot span{position:absolute;bottom:0;left:0;padding:13px 16px;background:rgba(5,15,12,.82);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.promise{background:var(--lime);color:#10190e;padding:55px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}
+.promise .eyebrow{color:#354a17}.promise h2{max-width:750px;font-size:clamp(34px,5vw,58px)}.promise p{max-width:650px;line-height:1.7;color:#314025}
+.watermark{font:clamp(45px,7vw,85px) 'Russo One',sans-serif;opacity:.13;white-space:nowrap}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:24px;border:1px solid var(--line);min-height:180px;background:rgba(255,255,255,.025)}.num{color:var(--lime);font:28px 'Russo One'}.feature h3{font-size:16px;margin:20px 0 8px}.feature p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+.release{display:flex;justify-content:space-between;align-items:center;gap:30px;background:#10221c;padding:35px;border:1px solid rgba(216,255,88,.3)}.date{font:clamp(34px,5vw,58px) 'Russo One';color:var(--lime)}.release small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:10px}.release p{max-width:380px;color:#c0cbc4;line-height:1.6;font-size:13px}
+footer{padding:30px 0 42px;color:#819088;font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:55px 0 70px;gap:55px}.hero-art{max-width:650px}.section-head{display:block}.section-note{margin-top:18px}.gallery{grid-template-columns:1fr}.shot img{min-height:220px}.promise{grid-template-columns:1fr;padding:32px}.watermark{display:none}.features{grid-template-columns:1fr}.release{display:block}.release p{margin-bottom:0}footer{display:block}footer span{display:block;margin:8px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">LAKE<span>ZERO</span></div><div class="navtag">A very serious entertainment product™</div></nav>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Большая игра. Маленькая ложка.</div>
+    <h1>ОЗЕРО.<br><em>НА ВЫНОС.</em></h1>
+    <p class="lead">Приготовься к самому амбициозному симулятору ручного осушения водоёмов. Никакой магии. Никаких компромиссов. Только ты, озеро и ложка на 25 миллилитров.</p>
+    <div class="badges"><span class="badge">Next-gen лужа</span><span class="badge">Ultra-realistic ведро</span><span class="badge">Открытый мир</span></div>
+    <a class="cta" href="#screenshots">Смотреть геймплей <b>↘</b></a>
+  </div>
+  <div class="hero-art">
+    <img src="assets/gameplay-lake.png" alt="Игровой скриншот: озеро, которое предстоит осушить">
+    <div class="stamp">100%<br>ВОДЫ<br>ЕЩЁ ПОКА</div>
+    <div class="frame-label">In-engine footage · 4K* (*почти)</div>
+  </div>
+</div>
+
+<section id="screenshots">
+  <div class="section-head"><div><div class="eyebrow">Первый взгляд на проект</div><h2>Скриншоты<br>из разработки</h2></div><p class="section-note">Каждый пиксель воды создан с любовью. Каждый литр — потенциальная работа на вечер.</p></div>
+  <div class="gallery">
+    <div class="shot"><img src="assets/gameplay-lake.png" alt="Озеро в игровом мире"><span>01 / Главный объект проекта</span></div>
+    <div class="shot"><img src="https://drive.google.com/file/d/1EXZZgHESjHbKFfspUMYKcT_0Pm1Zp7TM/view?usp=sharing" alt="Магазин и инструменты в игре"><span>02 / Центр снабжения</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="promise">
+    <div><div class="eyebrow">Главное обещание разработчика</div><h2>Я подарю тебе озеро.</h2><p>А потом мы вместе его осушим. По одной ложечке за раз. Это не просто игра — это инвестиция в совместное будущее без лишней воды.</p></div>
+    <div class="watermark">♥</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><div class="eyebrow">Революционные технологии</div><h2>Новый уровень<br>осушения</h2></div><p class="section-note">Мы не обещаем лёгкий путь. Мы обещаем, что воды станет меньше. Когда-нибудь.</p></div>
+  <div class="features">
+    <article class="feature"><div class="num">01</div><h3>Физика каждой капли</h3><p>25 мл зачерпнул — 25 мл перенёс. Никаких коротких путей. Только честный труд.</p></article>
+    <article class="feature"><div class="num">02</div><h3>Экономика ведра</h3><p>Покупай ёмкости, улучшай инструменты и оптимизируй логистику водных ресурсов.</p></article>
+    <article class="feature"><div class="num">03</div><h3>78 000 литров вызова</h3><p>Огромный водоём. Большая цель. Очень много подходов к колодцу. Или куда там мы будем выливать воду.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="release">
+    <div><small>Ориентировочная дата релиза</small><div class="date">31.12.2026</div><small>До наступления 2027 года. Дедлайн есть дедлайн.</small></div>
+    <p>Разработка ведётся одним человеком, на собственном энтузиазме и, возможно, на кофе. Дата может быть скорректирована в случае внезапного обнаружения ещё одного озера.</p>
+  </div>
+</section>
+</main>
+<footer><span>LAKE ZERO © 2026 · Сделано с любовью</span><span>Не является финансовым или гидрологическим обещанием</span></footer>
+</div>
+</body>
+</html>
